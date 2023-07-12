@@ -19,6 +19,9 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
 // cl_main.c  -- client main loop
 
+#ifdef __APPLE__
+#include <ctype.h>
+#endif
 #include "quakedef.h"
 #include "winquake.h"
 #ifdef _WIN32
@@ -1500,7 +1503,7 @@ void Host_Init (quakeparms_t *parms)
 
 	Con_Printf ("\nClient Version %4.2f (Build %04d)\n\n", VERSION, build_number());
 
-	Con_Printf ("€ QuakeWorld Initialized ‚\n");	
+	Con_Printf ("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ QuakeWorld Initialized ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½\n");	
 }
 
 

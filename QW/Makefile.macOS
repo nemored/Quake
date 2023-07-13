@@ -37,7 +37,7 @@ SERVER_DIR=$(MAINDIR)/server
 MESA_DIR=/usr/local/src/Mesa-3.0
 
 CC=gcc
-BASE_CFLAGS=-Wall -ansi -Dstricmp=strcasecmp -I$(CLIENT_DIR) -I$(SERVER_DIR)
+BASE_CFLAGS=-Wall -ansi -Dstricmp=strcasecmp -framework OpenAL -I$(CLIENT_DIR) -I$(SERVER_DIR)
 DEBUG_CFLAGS=$(BASE_CFLAGS) -g
 ifeq ($(ARCH),axp)
 RELEASE_CFLAGS=$(BASE_CFLAGS) -ffast-math -funroll-loops \
@@ -271,9 +271,9 @@ QWCL_OBJS = \
 	$(BUILDDIR)/client/view.o \
 	$(BUILDDIR)/client/wad.o \
 	$(BUILDDIR)/client/zone.o \
-	$(BUILDDIR)/client/cd_macos.o \
-	$(BUILDDIR)/client/sys_linux.o \
-	$(BUILDDIR)/client/snd_linux.o \
+	$(BUILDDIR)/client/cd_null.o \
+	$(BUILDDIR)/client/sys_macos.o \
+	$(BUILDDIR)/client/snd_macos.o \
 
 ifeq ($(ARCH),i386)
 	QWCL_AS_OBJS = \
@@ -487,13 +487,13 @@ $(BUILDDIR)/client/wad.o :            $(CLIENT_DIR)/wad.c
 $(BUILDDIR)/client/zone.o :           $(CLIENT_DIR)/zone.c
 	$(DO_CC)
                                                                       
-$(BUILDDIR)/client/cd_macos.o :       $(CLIENT_DIR)/cd_macos.c
+$(BUILDDIR)/client/cd_null.o :       $(CLIENT_DIR)/cd_null.c
 	$(DO_CC)
                                                                       
-$(BUILDDIR)/client/sys_linux.o :      $(CLIENT_DIR)/sys_linux.c
+$(BUILDDIR)/client/sys_macos.o :      $(CLIENT_DIR)/sys_macos.c
 	$(DO_CC)
                                                                       
-$(BUILDDIR)/client/snd_linux.o :      $(CLIENT_DIR)/snd_linux.c
+$(BUILDDIR)/client/snd_macos.o :      $(CLIENT_DIR)/snd_macos.c
 	$(DO_CC)
                                                                       
 $(BUILDDIR)/client/d_copy.o :         $(CLIENT_DIR)/d_copy.s
@@ -592,9 +592,9 @@ GLQWCL_OBJS = \
 	$(BUILDDIR)/glclient/view.o \
 	$(BUILDDIR)/glclient/wad.o \
 	$(BUILDDIR)/glclient/zone.o \
-	$(BUILDDIR)/glclient/cd_macos.o \
-	$(BUILDDIR)/glclient/sys_linux.o \
-	$(BUILDDIR)/glclient/snd_linux.o \
+	$(BUILDDIR)/glclient/cd_null.o \
+	$(BUILDDIR)/glclient/sys_macos.o \
+	$(BUILDDIR)/glclient/snd_macos.o \
 	\
 	$(BUILDDIR)/glclient/gl_draw.o \
 	$(BUILDDIR)/glclient/gl_mesh.o \
@@ -612,8 +612,8 @@ GLQWCL_OBJS = \
 	$(BUILDDIR)/glclient/snd_mixa.o \
 	$(BUILDDIR)/glclient/sys_dosa.o
 	
-GLQWCL_SVGA_OBJS = $(BUILDDIR)/glclient/gl_vidlinux.o
-GLQWCL_X11_OBJS = $(BUILDDIR)/glclient/gl_vidlinuxglx.o
+GLQWCL_SVGA_OBJS = $(BUILDDIR)/glclient/gl_vidmacos.o
+GLQWCL_X11_OBJS = $(BUILDDIR)/glclient/gl_vidmacosglx.o
 
 $(BUILDDIR)/glqwcl : $(GLQWCL_OBJS) $(GLQWCL_SVGA_OBJS)
 	$(CC) $(CFLAGS) -o $@ $(GLQWCL_OBJS) $(GLQWCL_SVGA_OBJS) $(LDFLAGS) $(GL_SVGA_LDFLAGS)
@@ -717,13 +717,13 @@ $(BUILDDIR)/glclient/wad.o :           $(CLIENT_DIR)/wad.c
 $(BUILDDIR)/glclient/zone.o :          $(CLIENT_DIR)/zone.c
 	$(DO_GL_CC)
 
-$(BUILDDIR)/glclient/cd_macos.o :      $(CLIENT_DIR)/cd_macos.c
+$(BUILDDIR)/glclient/cd_null.o :      $(CLIENT_DIR)/cd_null.c
 	$(DO_GL_CC)
 
-$(BUILDDIR)/glclient/sys_linux.o :     $(CLIENT_DIR)/sys_linux.c
+$(BUILDDIR)/glclient/sys_macos.o :     $(CLIENT_DIR)/sys_macos.c
 	$(DO_GL_CC)
 
-$(BUILDDIR)/glclient/snd_linux.o :     $(CLIENT_DIR)/snd_linux.c
+$(BUILDDIR)/glclient/snd_macos.o :     $(CLIENT_DIR)/snd_macos.c
 	$(DO_GL_CC)
 
 $(BUILDDIR)/glclient/gl_draw.o :       $(CLIENT_DIR)/gl_draw.c
@@ -756,10 +756,10 @@ $(BUILDDIR)/glclient/gl_rsurf.o :      $(CLIENT_DIR)/gl_rsurf.c
 $(BUILDDIR)/glclient/gl_screen.o :     $(CLIENT_DIR)/gl_screen.c
 	$(DO_GL_CC)
 
-$(BUILDDIR)/glclient/gl_vidlinux.o :   $(CLIENT_DIR)/gl_vidlinux.c
+$(BUILDDIR)/glclient/gl_vidmacos.o :   $(CLIENT_DIR)/gl_vidmacos.c
 	$(DO_GL_CC)
 
-$(BUILDDIR)/glclient/gl_vidlinuxglx.o :   $(CLIENT_DIR)/gl_vidlinuxglx.c
+$(BUILDDIR)/glclient/gl_vidmacosglx.o :   $(CLIENT_DIR)/gl_vidmacosglx.c
 	$(DO_GL_CC)
 
 $(BUILDDIR)/glclient/gl_warp.o :       $(CLIENT_DIR)/gl_warp.c
@@ -837,7 +837,7 @@ tar-qwcl: $(BUILD_RELEASE_DIR)/qwcl \
 		$(BUILD_RELEASE_DIR)/qwcl.x11
 	if [ ! -d archives ];then mkdir archives;fi
 	$(MAKE) copyfiles-qwcl DESTDIR=$(QWCL_RPMDIR)/$(INSTALLDIR)
-	cd $(QWCL_RPMDIR)/$(INSTALLDIR); tar czvf qwcl-$(VERSION)-$(RPMARCH)-unknown-linux2.0.tar.gz *
+	cd $(QWCL_RPMDIR)/$(INSTALLDIR); tar czvf qwcl-$(VERSION)-$(RPMARCH)-unknown-macos2.0.tar.gz *
 	mv $(QWCL_RPMDIR)/$(INSTALLDIR)/*.tar.gz archives/.
 	rm -rf $(QWCL_RPMDIR)
 
@@ -888,7 +888,7 @@ rpm-qwsv: qwsv.spec $(BUILD_RELEASE_DIR)/qwsv $(QWPROGS)
 tar-qwsv: $(BUILD_RELEASE_DIR)/qwsv $(QWPROGS)
 	if [ ! -d archives ];then mkdir archives;fi
 	$(MAKE) copyfiles-qwsv DESTDIR=$(QWSV_RPMDIR)/$(INSTALLDIR)
-	cd $(QWSV_RPMDIR)/$(INSTALLDIR); tar czvf qwsv-$(VERSION)-$(RPMARCH)-unknown-linux2.0.tar.gz *
+	cd $(QWSV_RPMDIR)/$(INSTALLDIR); tar czvf qwsv-$(VERSION)-$(RPMARCH)-unknown-macos2.0.tar.gz *
 	mv $(QWSV_RPMDIR)/$(INSTALLDIR)/*.tar.gz archives/.
 	rm -rf $(QWSV_RPMDIR)
 

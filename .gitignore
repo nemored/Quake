@@ -1,4 +1,6 @@
 .ccls-cache/
 .vagrant/
+QW/config.cfg
 QW/debug*/
 QW/release*/
+id1/

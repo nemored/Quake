@@ -87,10 +87,9 @@ Sys_DoubleTime
 double Sys_DoubleTime (void)
 {
 	struct timeval tp;
-	struct timezone tzp;
 	static int		secbase;
 
-	gettimeofday(&tp, &tzp);
+	gettimeofday(&tp, NULL);
 	
 	if (!secbase)
 	{

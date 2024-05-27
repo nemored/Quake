@@ -20,6 +20,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 // vid_x.c -- general x video driver
 
 #define _BSD
+#define _POSIX_C_SOURCE 1
 
 typedef unsigned short PIXEL;
 

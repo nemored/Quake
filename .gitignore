@@ -1,5 +1,4 @@
 .ccls-cache/
-QW/debugi386/
-QW/debugx86_64/
-QW/releasei386/
-QW/releasex86_64/
+.vagrant/
+QW/debug*/
+QW/release*/

@@ -23,8 +23,8 @@ ifneq (,$(findstring alpha,$(shell uname -m)))
 ARCH=axp
 RPMARCH=alpha
 else
-ARCH=i386
-RPMARCH=i386
+ARCH=x86_64
+RPMARCH=x86_64
 endif
 
 MAINDIR=.
